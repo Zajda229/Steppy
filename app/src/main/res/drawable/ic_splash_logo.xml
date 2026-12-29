@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group
+        android:name="footprints"
+        android:translateX="144"
+        android:translateY="112"
+        android:scaleX="0.98"
+        android:scaleY="0.98">
+        <group
+            android:name="left_shoe"
+            android:translateX="-12"
+            android:translateY="9"
+            android:rotation="12">
+            <path
+                android:fillColor="@color/brand_cream"
+                android:pathData="M-1,-20 C6,-20 9.5,-14 9.5,-7 C9.5,-1 7,1.5 6.5,5 L-6.5,5 C-7,1 -9.5,-2 -9.5,-8 C-9.5,-15 -6,-20 -1,-20 Z" />
+            <path
+                android:fillColor="@color/brand_cream"
+                android:pathData="M-6,9 L6.2,9 C6.8,15 4.5,20 0,20 C-4.5,20 -6.8,15 -6,9 Z" />
+        </group>
+        <group
+            android:name="right_shoe"
+            android:translateX="12"
+            android:translateY="-9"
+            android:rotation="12">
+            <path
+                android:fillColor="@color/brand_amber"
+                android:pathData="M-1,-20 C6,-20 9.5,-14 9.5,-7 C9.5,-1 7,1.5 6.5,5 L-6.5,5 C-7,1 -9.5,-2 -9.5,-8 C-9.5,-15 -6,-20 -1,-20 Z" />
+            <path
+                android:fillColor="@color/brand_amber"
+                android:pathData="M-6,9 L6.2,9 C6.8,15 4.5,20 0,20 C-4.5,20 -6.8,15 -6,9 Z" />
+        </group>
+    </group>
+    <group
+        android:name="wordmark"
+        android:translateX="144"
+        android:translateY="178"
+        android:scaleX="0.54"
+        android:scaleY="0.54">
+        <group
+            android:name="letters"
+            android:translateX="-144.5"
+            android:translateY="-47">
+            <path
+                android:strokeColor="@color/brand_cream"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M41,17 C38,9 32,5 24,5 C14,5 7,10 7,18 C7,35 43,27 43,46 C43,55 35,60 25,60 C15,60 8,56 5,48" />
+            <path
+                android:strokeColor="@color/brand_cream"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M67,10 V49 Q67,60 78,60 M56,25 H78" />
+            <path
+                android:strokeColor="@color/brand_cream"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M93,42 H127 A17.5,17.5 0 1 0 121.5,55" />
+            <path
+                android:strokeColor="@color/brand_cream"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M146,25 V84 M146,42.5 A17.5,17.5 0 0 1 181,42.5 A17.5,17.5 0 0 1 146,42.5" />
+            <path
+                android:strokeColor="@color/brand_cream"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M200,25 V84 M200,42.5 A17.5,17.5 0 0 1 235,42.5 A17.5,17.5 0 0 1 200,42.5" />
+            <path
+                android:strokeColor="@color/brand_cream"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M253,25 L269.5,61 M284,25 L265,72 Q260,84 249,84" />
+            <path
+                android:strokeColor="@color/brand_amber"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M146,84 H157" />
+            <path
+                android:strokeColor="@color/brand_amber"
+                android:strokeWidth="10"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M200,84 H211" />
+        </group>
+    </group>
+</vector>
