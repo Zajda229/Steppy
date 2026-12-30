@@ -66,22 +66,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.steppy.R
 import cz.utb.steppy.data.Quote
 import cz.utb.steppy.ui.StatusBarIcons
+import cz.utb.steppy.ui.formatted
+import cz.utb.steppy.ui.shortDayName
 import cz.utb.steppy.ui.theme.PaleGreen
 import cz.utb.steppy.ui.theme.SteppyTheme
-import java.text.NumberFormat
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
-import java.util.Locale
 
 /** Whether the app is able to count steps on this phone. */
 enum class StepAccess { Granted, PermissionNeeded, SensorMissing }
-
-// The app is only in Czech, so numbers and dates must not follow the phone language
-private val Czech: Locale = Locale.forLanguageTag("cs-CZ")
-private val DateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE d. MMMM", Czech)
-
-private fun Int.formatted(): String = NumberFormat.getIntegerInstance(Czech).format(this)
 
 /** Connects the screen to its ViewModel, the runtime permission and the step sensor. */
 @Composable
@@ -194,7 +186,7 @@ private fun TodayHeader(state: TodayUiState) {
                         .semantics { heading() },
                 )
                 Text(
-                    text = DateFormat.format(state.date),
+                    text = state.date.formatted(),
                     style = typography.bodyMedium,
                     modifier = Modifier.alignByBaseline(),
                 )
@@ -426,7 +418,7 @@ private fun DayMark(day: WeekDay, modifier: Modifier = Modifier) {
             }
         }
         Text(
-            text = day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, Czech),
+            text = day.date.shortDayName(),
             style = MaterialTheme.typography.labelMedium,
         )
     }

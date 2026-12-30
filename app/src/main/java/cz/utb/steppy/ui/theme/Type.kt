@@ -26,6 +26,8 @@ private fun nunito(weight: FontWeight, size: TextUnit, lineHeight: TextUnit) = T
 val SteppyTypography = Typography(
     // Step count
     displayLarge = nunito(FontWeight.Black, 88.sp, 88.sp).copy(letterSpacing = (-3).sp),
+    // Steps of the day selected in the chart
+    displayMedium = nunito(FontWeight.Black, 56.sp, 62.sp).copy(letterSpacing = (-1.5).sp),
     // Screen title
     headlineSmall = nunito(FontWeight.ExtraBold, 24.sp, 32.sp),
     // Quote and card title

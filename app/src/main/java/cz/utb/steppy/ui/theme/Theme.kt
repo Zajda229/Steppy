@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 val Green = Color(0xFF0F5E4B)
 val DeepGreen = Color(0xFF0B3B30)
 val PaleGreen = Color(0xFF3B8270)
+val Mint = Color(0xFF9CC9BA)
 val MutedGreen = Color(0xFF4A655B)
 val Amber = Color(0xFFFFB02E)
 val Cream = Color(0xFFFFF6E3)

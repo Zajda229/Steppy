@@ -11,6 +11,9 @@ interface StepsDao {
     @Query("SELECT * FROM daily_steps WHERE date BETWEEN :from AND :to ORDER BY date")
     fun observeDays(from: String, to: String): Flow<List<DailySteps>>
 
+    @Query("SELECT COUNT(*) FROM daily_steps WHERE steps >= goal")
+    fun observeGoalMetCount(): Flow<Int>
+
     @Query("SELECT * FROM daily_steps WHERE date = :date")
     suspend fun getDay(date: String): DailySteps?
 

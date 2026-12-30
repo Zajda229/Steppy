@@ -29,6 +29,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import cz.utb.steppy.R
+import cz.utb.steppy.ui.history.HistoryRoute
 import cz.utb.steppy.ui.today.TodayRoute
 
 private enum class Destination(
@@ -70,7 +71,7 @@ fun SteppyApp() {
             modifier = Modifier.padding(innerPadding),
         ) {
             composable(Destination.Today.route) { TodayRoute() }
-            composable(Destination.History.route) { ComingSoonScreen(R.string.history_coming_soon) }
+            composable(Destination.History.route) { HistoryRoute() }
             composable(Destination.Settings.route) { ComingSoonScreen(R.string.settings_coming_soon) }
         }
     }
@@ -102,7 +103,7 @@ private fun SteppyNavigationBar(currentRoute: String?, onNavigate: (Destination)
     }
 }
 
-/** Temporary content until the History and Settings screens are implemented. */
+/** Temporary content until the Settings screen is implemented. */
 @Composable
 private fun ComingSoonScreen(@StringRes text: Int) {
     StatusBarIcons(dark = true)
