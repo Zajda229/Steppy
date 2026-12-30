@@ -41,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +66,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.steppy.R
 import cz.utb.steppy.data.Quote
+import cz.utb.steppy.tracking.StepTrackingService
+import cz.utb.steppy.tracking.canCountSteps
 import cz.utb.steppy.ui.StatusBarIcons
 import cz.utb.steppy.ui.formatted
 import cz.utb.steppy.ui.shortDayName
@@ -100,9 +103,21 @@ fun TodayRoute(viewModel: TodayViewModel = viewModel(factory = TodayViewModel.Fa
         onPauseOrDispose { }
     }
 
+    // Without this permission the counting works too, only its notification is hidden
+    val notificationLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { }
+    var askedForNotifications by rememberSaveable { mutableStateOf(false) }
+
     LaunchedEffect(lifecycleOwner, hasPermission) {
-        if (hasPermission) {
-            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.trackSteps() }
+        if (!hasPermission || !viewModel.isSensorAvailable) return@LaunchedEffect
+        if (!askedForNotifications && context.needsNotificationPermission()) {
+            askedForNotifications = true
+            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        // The user may have stopped the service, so it is started on every return to the app
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            StepTrackingService.start(context)
         }
     }
 
@@ -424,10 +439,9 @@ private fun DayMark(day: WeekDay, modifier: Modifier = Modifier) {
     }
 }
 
-/** The permission exists since Android 10, older versions allow step counting without asking. */
-private fun Context.canCountSteps(): Boolean =
-    Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
-        ContextCompat.checkSelfPermission(this, Manifest.permission.ACTIVITY_RECOGNITION) ==
+private fun Context.needsNotificationPermission(): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
         PackageManager.PERMISSION_GRANTED
 
 private fun Activity.canAskForStepsAgain(): Boolean =

@@ -5,8 +5,14 @@
     <string name="locale_tag">cs-CZ</string>
     <!-- Example: středa 30. prosince -->
     <string name="date_pattern_full">EEEE d. MMMM</string>
-    <!-- Example: st 30. 12. -->
-    <string name="date_pattern_short">EEE d. M.</string>
+    <!-- Example: 30. 12. 2026 -->
+    <string name="date_pattern_numeric">d. M. yyyy</string>
+    <!-- Example: 30. 12. -->
+    <string name="date_pattern_day_month">d. M.</string>
+    <!-- Example: prosinec 2026 -->
+    <string name="date_pattern_month">LLLL yyyy</string>
+    <!-- Example: 12 -->
+    <string name="date_pattern_month_number">L</string>
 
     <string name="nav_today">Dnes</string>
     <string name="nav_history">Historie</string>
@@ -54,15 +60,79 @@
         <item quantity="many">%1$s kroku</item>
         <item quantity="other">%1$s kroků</item>
     </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$s den</item>
+        <item quantity="few">%1$s dny</item>
+        <item quantity="many">%1$s dne</item>
+        <item quantity="other">%1$s dní</item>
+    </plurals>
+
+    <string name="period_day">Den</string>
+    <string name="period_week">Týden</string>
+    <string name="period_month">Měsíc</string>
+    <string name="period_year">Rok</string>
+    <string name="last_thirty_days">Posledních 30 dní</string>
+    <string name="last_twelve_months">Posledních 12 měsíců</string>
+    <string name="overall">Za celou dobu</string>
+
+    <string name="month_average_of_goal">průměr za den, cíl %1$s</string>
     <string name="daily_goal_legend">denní cíl %1$s</string>
+    <!-- Example: kroků, 16:00–17:00 -->
+    <string name="hour_steps">kroků, %1$s</string>
+    <string name="older_day">Předchozí den</string>
+    <string name="newer_day">Následující den</string>
+    <!-- Example: 16:00 -->
+    <string name="hour">%1$d:00</string>
+    <!-- Example: 16:00–18:00 -->
+    <string name="hour_range">%1$d:00–%2$d:00</string>
+    <string name="duration_minutes">%1$d\u00A0min</string>
+    <string name="duration_hours_minutes">%1$d\u00A0h %2$d\u00A0min</string>
+    <!-- Read aloud for an hour in the chart: time, number of steps -->
+    <string name="chart_hour_description">%1$s: %2$s</string>
     <!-- Read aloud for a bar in the chart: date, number of steps, whether the goal was met -->
-    <string name="chart_day_description">%1$s: %2$s, %3$s</string>
-    <string name="stat_week_goals">Splněné cíle za 7 dní</string>
-    <string name="stat_week_goals_value">%1$d ze %2$d</string>
-    <string name="stat_week_steps">Kroky za 7 dní</string>
+    <string name="chart_bar_description">%1$s: %2$s, %3$s</string>
+
+    <string name="stat_total_steps">Kroky celkem</string>
+    <string name="stat_average">Průměr za den (bez dneška)</string>
+    <string name="stat_change">Oproti předchozímu období</string>
+    <!-- Always with a sign, for example +12 % -->
+    <string name="stat_change_value">%1$+d\u00A0%%</string>
+    <string name="stat_goal_progress">Splněno z cíle</string>
+    <string name="stat_goals_met">Splněné cíle</string>
+    <!-- Example: 4 z 7 (57 %) -->
+    <string name="stat_goals_met_value">%1$d z %2$d (%3$d\u00A0%%)</string>
+    <string name="stat_current_streak">Aktuální série splněných cílů</string>
+    <string name="stat_longest_streak">Nejdelší série</string>
     <string name="stat_best_day">Nejlepší den</string>
-    <string name="stat_no_best_day">zatím žádný</string>
-    <string name="stat_total_goals">Splněné cíle celkem</string>
+    <string name="stat_active_time">Doba chůze</string>
+    <string name="stat_average_active_time">Průměrná doba chůze za den</string>
+    <string name="stat_active_slot">Nejaktivnější čas</string>
+    <string name="stat_cadence">Tempo chůze</string>
+    <string name="stat_cadence_value">%1$s kroků/min</string>
+    <string name="stat_most_active_weekday">Nejaktivnější den</string>
+    <string name="stat_least_active_weekday">Nejklidnější den</string>
+
+    <string name="day_summary">Souhrn dne</string>
+    <string name="day_profile">Průměr podle hodin</string>
+    <string name="weekday_profile">Průměr podle dnů v týdnu</string>
+    <!-- Read aloud for the small chart: what it shows and the highest value -->
+    <string name="profile_description">Graf, nejvíc kroků: %1$s</string>
+
+    <string name="climb_title">Výškové rozdíly</string>
+    <string name="stat_floors">Vystoupaná podlaží</string>
+    <string name="stat_average_floors">Průměr podlaží za den</string>
+    <string name="stat_ascent">Nastoupáno</string>
+    <string name="stat_descent">Sestoupáno</string>
+    <string name="meters">%1$s\u00A0m</string>
+    <string name="climb_note">Jedno podlaží odpovídá 3 metrům. Výtah se nepočítá.</string>
+    <string name="climb_no_barometer">Tento telefon nemá barometr, takže výšku změřit neumí.</string>
+
+    <string name="tracking_channel">Počítání kroků</string>
+    <string name="tracking_title">Steppy počítá kroky</string>
+    <string name="tracking_starting">Spouštím počítání…</string>
+    <string name="tracking_steps">Dnes %1$s z %2$s kroků</string>
+
+    <string name="stat_not_enough_data">zatím málo dat</string>
 
     <string name="settings_coming_soon">Nastavení teprve připravujeme.</string>
 </resources>

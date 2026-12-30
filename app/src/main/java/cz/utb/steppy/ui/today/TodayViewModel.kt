@@ -43,7 +43,7 @@ sealed interface QuoteState {
 }
 
 class TodayViewModel(
-    private val stepsRepository: StepsRepository,
+    stepsRepository: StepsRepository,
     private val quoteRepository: QuoteRepository,
 ) : ViewModel() {
 
@@ -73,8 +73,6 @@ class TodayViewModel(
                 ?: QuoteState.Error
         }
     }
-
-    suspend fun trackSteps() = stepsRepository.trackSteps()
 
     private fun createUiState(week: List<DaySummary>, quote: QuoteState): TodayUiState {
         val today = week.last()
