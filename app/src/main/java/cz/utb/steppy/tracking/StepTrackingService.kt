@@ -26,6 +26,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -47,6 +48,7 @@ class StepTrackingService : Service() {
             val app = application as SteppyApplication
             scope.launch { app.activityTracker.track() }
             scope.launch { updateNotification(app) }
+            scope.launch { stopWhenDisabled(app) }
         }
         return START_STICKY
     }
@@ -83,6 +85,11 @@ class StepTrackingService : Service() {
                 manager.notify(NOTIFICATION_ID, createNotification(today))
                 delay(NOTIFICATION_INTERVAL_MS)
             }
+    }
+
+    private suspend fun stopWhenDisabled(app: SteppyApplication) {
+        app.settingsRepository.settings.first { !it.isTrackingEnabled }
+        stopSelf()
     }
 
     private fun createChannel() {
@@ -128,9 +135,10 @@ class StepTrackingService : Service() {
         private const val NOTIFICATION_INTERVAL_MS = 10_000L
 
         /** Does nothing when the service already runs or steps must not be counted. */
-        fun start(context: Context) {
+        suspend fun startIfEnabled(context: Context) {
             val app = context.applicationContext as SteppyApplication
             if (!app.stepsRepository.isSensorAvailable || !context.canCountSteps()) return
+            if (!app.settingsRepository.settings.first().isTrackingEnabled) return
             ContextCompat.startForegroundService(
                 context,
                 Intent(context, StepTrackingService::class.java),

@@ -2,12 +2,7 @@ package cz.utb.steppy.ui.today
 
 import android.Manifest
 import android.app.Activity
-import android.content.Context
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -57,7 +52,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -70,13 +64,15 @@ import cz.utb.steppy.tracking.StepTrackingService
 import cz.utb.steppy.tracking.canCountSteps
 import cz.utb.steppy.ui.StatusBarIcons
 import cz.utb.steppy.ui.formatted
+import cz.utb.steppy.ui.needsNotificationPermission
+import cz.utb.steppy.ui.openAppSettings
 import cz.utb.steppy.ui.shortDayName
 import cz.utb.steppy.ui.theme.PaleGreen
 import cz.utb.steppy.ui.theme.SteppyTheme
 import java.time.LocalDate
 
 /** Whether the app is able to count steps on this phone. */
-enum class StepAccess { Granted, PermissionNeeded, SensorMissing }
+enum class StepAccess { Granted, PermissionNeeded, SensorMissing, TurnedOff }
 
 /** Connects the screen to its ViewModel, the runtime permission and the step sensor. */
 @Composable
@@ -109,15 +105,18 @@ fun TodayRoute(viewModel: TodayViewModel = viewModel(factory = TodayViewModel.Fa
     ) { }
     var askedForNotifications by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(lifecycleOwner, hasPermission) {
-        if (!hasPermission || !viewModel.isSensorAvailable) return@LaunchedEffect
+    val isTrackingEnabled = state?.isTrackingEnabled == true
+    LaunchedEffect(lifecycleOwner, hasPermission, isTrackingEnabled) {
+        if (!hasPermission || !isTrackingEnabled || !viewModel.isSensorAvailable) {
+            return@LaunchedEffect
+        }
         if (!askedForNotifications && context.needsNotificationPermission()) {
             askedForNotifications = true
             notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         // The user may have stopped the service, so it is started on every return to the app
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            StepTrackingService.start(context)
+            StepTrackingService.startIfEnabled(context)
         }
     }
 
@@ -126,6 +125,7 @@ fun TodayRoute(viewModel: TodayViewModel = viewModel(factory = TodayViewModel.Fa
             state = it,
             access = when {
                 !viewModel.isSensorAvailable -> StepAccess.SensorMissing
+                !it.isTrackingEnabled -> StepAccess.TurnedOff
                 hasPermission -> StepAccess.Granted
                 else -> StepAccess.PermissionNeeded
             },
@@ -134,6 +134,7 @@ fun TodayRoute(viewModel: TodayViewModel = viewModel(factory = TodayViewModel.Fa
                     permissionLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION)
                 }
             },
+            onResumeTracking = viewModel::resumeTracking,
             onRetryQuote = viewModel::loadQuote,
         )
     }
@@ -144,6 +145,7 @@ fun TodayScreen(
     state: TodayUiState,
     access: StepAccess,
     onAllowAccess: () -> Unit,
+    onResumeTracking: () -> Unit,
     onRetryQuote: () -> Unit,
 ) {
     StatusBarIcons(dark = state.isGoalMet)
@@ -159,7 +161,18 @@ fun TodayScreen(
         ) {
             when (access) {
                 StepAccess.Granted -> Unit
-                StepAccess.PermissionNeeded -> PermissionCard(onAllowAccess)
+                StepAccess.PermissionNeeded -> ActionCard(
+                    title = stringResource(R.string.permission_title),
+                    text = stringResource(R.string.permission_text),
+                    button = stringResource(R.string.permission_allow),
+                    onClick = onAllowAccess,
+                )
+                StepAccess.TurnedOff -> ActionCard(
+                    title = stringResource(R.string.turned_off_title),
+                    text = stringResource(R.string.turned_off_text),
+                    button = stringResource(R.string.turned_off_resume),
+                    onClick = onResumeTracking,
+                )
                 StepAccess.SensorMissing -> InfoCard(
                     title = stringResource(R.string.sensor_missing_title),
                     text = stringResource(R.string.sensor_missing_text),
@@ -266,13 +279,10 @@ private fun progressText(state: TodayUiState): String {
 }
 
 @Composable
-private fun PermissionCard(onAllowAccess: () -> Unit) {
-    InfoCard(
-        title = stringResource(R.string.permission_title),
-        text = stringResource(R.string.permission_text),
-    ) {
+private fun ActionCard(title: String, text: String, button: String, onClick: () -> Unit) {
+    InfoCard(title, text) {
         Button(
-            onClick = onAllowAccess,
+            onClick = onClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 8.dp)
@@ -283,7 +293,7 @@ private fun PermissionCard(onAllowAccess: () -> Unit) {
             ),
         ) {
             Text(
-                text = stringResource(R.string.permission_allow),
+                text = button,
                 style = MaterialTheme.typography.titleMedium,
             )
         }
@@ -439,26 +449,12 @@ private fun DayMark(day: WeekDay, modifier: Modifier = Modifier) {
     }
 }
 
-private fun Context.needsNotificationPermission(): Boolean =
-    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-        ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
-        PackageManager.PERMISSION_GRANTED
-
 private fun Activity.canAskForStepsAgain(): Boolean =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
         ActivityCompat.shouldShowRequestPermissionRationale(
             this,
             Manifest.permission.ACTIVITY_RECOGNITION,
         )
-
-private fun Context.openAppSettings() {
-    startActivity(
-        Intent(
-            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-            Uri.fromParts("package", packageName, null),
-        ),
-    )
-}
 
 private fun previewState(steps: Int, quote: QuoteState): TodayUiState {
     val date = LocalDate.of(2026, 12, 30)
@@ -475,6 +471,7 @@ private fun previewState(steps: Int, quote: QuoteState): TodayUiState {
             WeekDay(date.minusDays(6L - index), status)
         },
         quote = quote,
+        isTrackingEnabled = true,
     )
 }
 
@@ -485,17 +482,17 @@ private val PreviewQuote = QuoteState.Success(
 @Preview(name = "During the day", widthDp = 390, heightDp = 764, backgroundColor = 0xFFFFF6E3, showBackground = true)
 @Composable
 private fun TodayPreview() = SteppyTheme {
-    TodayScreen(previewState(6_482, PreviewQuote), StepAccess.Granted, {}, {})
+    TodayScreen(previewState(6_482, PreviewQuote), StepAccess.Granted, {}, {}, {})
 }
 
 @Preview(name = "Goal met", widthDp = 390, heightDp = 764, backgroundColor = 0xFFFFF6E3, showBackground = true)
 @Composable
 private fun GoalMetPreview() = SteppyTheme {
-    TodayScreen(previewState(10_246, PreviewQuote), StepAccess.Granted, {}, {})
+    TodayScreen(previewState(10_246, PreviewQuote), StepAccess.Granted, {}, {}, {})
 }
 
 @Preview(name = "First launch offline", widthDp = 390, heightDp = 764, backgroundColor = 0xFFFFF6E3, showBackground = true)
 @Composable
 private fun FirstLaunchPreview() = SteppyTheme {
-    TodayScreen(previewState(0, QuoteState.Error), StepAccess.PermissionNeeded, {}, {})
+    TodayScreen(previewState(0, QuoteState.Error), StepAccess.PermissionNeeded, {}, {}, {})
 }

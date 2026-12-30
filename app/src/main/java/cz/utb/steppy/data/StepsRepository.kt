@@ -67,6 +67,14 @@ class StepsRepository(
     fun observeHours(from: LocalDate, to: LocalDate): Flow<List<HourlyActivity>> =
         stepsDao.observeHours(from.toString(), to.toString())
 
+    /** Steps made while the counting was off are not added, the next reading only sets the start. */
+    suspend fun resumeTracking() {
+        stepsDao.deleteSensorState()
+        settingsRepository.setTrackingEnabled(true)
+    }
+
+    suspend fun stopTracking() = settingsRepository.setTrackingEnabled(false)
+
     suspend fun recordReading(reading: StepReading, isFirst: Boolean) {
         val time = Instant.ofEpochMilli(reading.timeMillis).atZone(ZoneId.systemDefault())
         stepsDao.recordReading(

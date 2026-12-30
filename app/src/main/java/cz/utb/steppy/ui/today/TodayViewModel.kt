@@ -9,6 +9,7 @@ import cz.utb.steppy.SteppyApplication
 import cz.utb.steppy.data.DaySummary
 import cz.utb.steppy.data.Quote
 import cz.utb.steppy.data.QuoteRepository
+import cz.utb.steppy.data.SettingsRepository
 import cz.utb.steppy.data.StepsRepository
 import cz.utb.steppy.data.currentDate
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,6 +28,7 @@ data class TodayUiState(
     val goal: Int,
     val week: List<WeekDay>,
     val quote: QuoteState,
+    val isTrackingEnabled: Boolean,
 ) {
     val isGoalMet: Boolean get() = steps >= goal
     val percent: Int get() = (steps * 100L / goal).toInt()
@@ -43,7 +45,8 @@ sealed interface QuoteState {
 }
 
 class TodayViewModel(
-    stepsRepository: StepsRepository,
+    private val stepsRepository: StepsRepository,
+    settingsRepository: SettingsRepository,
     private val quoteRepository: QuoteRepository,
 ) : ViewModel() {
 
@@ -55,8 +58,12 @@ class TodayViewModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<TodayUiState?> = currentDate()
         .flatMapLatest { date ->
-            combine(stepsRepository.observeLastWeek(date), quote) { week, quoteState ->
-                createUiState(week, quoteState)
+            combine(
+                stepsRepository.observeLastWeek(date),
+                quote,
+                settingsRepository.settings,
+            ) { week, quoteState, settings ->
+                createUiState(week, quoteState, settings.isTrackingEnabled)
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -74,7 +81,15 @@ class TodayViewModel(
         }
     }
 
-    private fun createUiState(week: List<DaySummary>, quote: QuoteState): TodayUiState {
+    fun resumeTracking() {
+        viewModelScope.launch { stepsRepository.resumeTracking() }
+    }
+
+    private fun createUiState(
+        week: List<DaySummary>,
+        quote: QuoteState,
+        isTrackingEnabled: Boolean,
+    ): TodayUiState {
         val today = week.last()
         return TodayUiState(
             date = today.date,
@@ -89,6 +104,7 @@ class TodayViewModel(
                 WeekDay(day.date, status)
             },
             quote = quote,
+            isTrackingEnabled = isTrackingEnabled,
         )
     }
 
@@ -96,7 +112,11 @@ class TodayViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as SteppyApplication
-                TodayViewModel(app.stepsRepository, app.quoteRepository)
+                TodayViewModel(
+                    app.stepsRepository,
+                    app.settingsRepository,
+                    app.quoteRepository,
+                )
             }
         }
     }

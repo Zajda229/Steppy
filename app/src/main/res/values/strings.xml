@@ -134,5 +134,27 @@
 
     <string name="stat_not_enough_data">zatím málo dat</string>
 
-    <string name="settings_coming_soon">Nastavení teprve připravujeme.</string>
+    <string name="turned_off_title">Počítání kroků je vypnuté</string>
+    <string name="turned_off_text">Dokud ho nezapnete, kroky se nezaznamenávají.</string>
+    <string name="turned_off_resume">Zapnout počítání</string>
+
+    <string name="settings_goal">Denní cíl kroků</string>
+    <!-- Read aloud for the buttons, the number is how much one tap changes the goal -->
+    <string name="settings_goal_lower">Snížit cíl o %1$s</string>
+    <string name="settings_goal_raise">Zvýšit cíl o %1$s</string>
+    <string name="settings_reminders">Upozornění</string>
+    <string name="settings_noon">Polední připomenutí</string>
+    <string name="settings_noon_text">Kolem 12. hodiny ukáže, kolik kroků zbývá do cíle.</string>
+    <string name="settings_evening">Večerní souhrn</string>
+    <string name="settings_evening_text">Kolem 20. hodiny ukáže, kolik jste dnes ušli.</string>
+    <string name="settings_reminders_need_tracking">Upozornění fungují, jen když je zapnuté počítání kroků.</string>
+    <string name="settings_notifications_blocked">Oznámení ze Steppy jsou v telefonu zakázaná.</string>
+    <string name="settings_allow_notifications">Povolit v nastavení telefonu</string>
+    <string name="settings_tracking">Počítat kroky celý den</string>
+    <string name="settings_tracking_text">Běží i při zavřené aplikaci a potřebuje k tomu stálé oznámení.</string>
+
+    <string name="reminder_channel">Připomenutí a souhrn dne</string>
+    <string name="reminder_evening_title">Dnešní souhrn</string>
+    <!-- Example: Cíl splněn, ušli jste 10 246 z 10 000 kroků -->
+    <string name="reminder_evening_goal_met">Cíl splněn, ušli jste %1$s z %2$s kroků</string>
 </resources>

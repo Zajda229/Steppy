@@ -32,6 +32,9 @@ interface StepsDao {
     @Query("SELECT * FROM sensor_state WHERE id = 0")
     suspend fun getSensorState(): SensorState?
 
+    @Query("DELETE FROM sensor_state")
+    suspend fun deleteSensorState()
+
     @Upsert
     suspend fun saveDay(day: DailySteps)
 

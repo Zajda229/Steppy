@@ -3,9 +3,7 @@ package cz.utb.steppy.ui
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -17,11 +15,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -30,6 +26,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import cz.utb.steppy.R
 import cz.utb.steppy.ui.history.HistoryRoute
+import cz.utb.steppy.ui.settings.SettingsRoute
 import cz.utb.steppy.ui.today.TodayRoute
 
 private enum class Destination(
@@ -72,7 +69,7 @@ fun SteppyApp() {
         ) {
             composable(Destination.Today.route) { TodayRoute() }
             composable(Destination.History.route) { HistoryRoute() }
-            composable(Destination.Settings.route) { ComingSoonScreen(R.string.settings_coming_soon) }
+            composable(Destination.Settings.route) { SettingsRoute() }
         }
     }
 }
@@ -100,24 +97,6 @@ private fun SteppyNavigationBar(currentRoute: String?, onNavigate: (Destination)
                 ),
             )
         }
-    }
-}
-
-/** Temporary content until the Settings screen is implemented. */
-@Composable
-private fun ComingSoonScreen(@StringRes text: Int) {
-    StatusBarIcons(dark = true)
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = stringResource(text),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
     }
 }
 
