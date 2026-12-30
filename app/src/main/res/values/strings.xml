@@ -1,3 +1,46 @@
-<resources>
-    <string name="app_name">Steppy</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="cs">
+    <string name="app_name" translatable="false">Steppy</string>
+
+    <string name="nav_today">Dnes</string>
+    <string name="nav_history">Historie</string>
+    <string name="nav_settings">Nastavení</string>
+
+    <string name="steps_of_goal">z %1$s kroků</string>
+    <string name="percent">%1$d\u00A0%%</string>
+    <string name="goal_progress_description">Splněno %1$d %% denního cíle</string>
+    <string name="goal_met">Cíl splněn</string>
+    <plurals name="steps_remaining">
+        <item quantity="one">Zbývá %1$s krok</item>
+        <item quantity="few">Zbývají %1$s kroky</item>
+        <item quantity="many">Zbývá %1$s kroku</item>
+        <item quantity="other">Zbývá %1$s kroků</item>
+    </plurals>
+    <plurals name="goal_exceeded">
+        <item quantity="one">Cíl splněn, %1$s krok navíc</item>
+        <item quantity="few">Cíl splněn, %1$s kroky navíc</item>
+        <item quantity="many">Cíl splněn, %1$s kroku navíc</item>
+        <item quantity="other">Cíl splněn, %1$s kroků navíc</item>
+    </plurals>
+
+    <string name="permission_title">Povolte počítání kroků</string>
+    <string name="permission_text">Steppy potřebuje přístup k fyzické aktivitě. Bez něj kroky nespočítá.</string>
+    <string name="permission_allow">Povolit přístup</string>
+    <string name="sensor_missing_title">Telefon nemá krokoměr</string>
+    <string name="sensor_missing_text">Na tomto zařízení Steppy kroky počítat nemůže.</string>
+
+    <string name="quote_text">“%1$s”</string>
+    <string name="quote_source">Zdroj: ZenQuotes</string>
+    <string name="quote_loading">Načítám citát…</string>
+    <string name="quote_error_title">Citát se nepodařilo načíst</string>
+    <string name="quote_error_text">Zkontrolujte připojení k internetu.</string>
+    <string name="retry">Zkusit znovu</string>
+
+    <string name="last_seven_days">Posledních 7 dní</string>
+    <string name="goal_met_count">cíl splněn %1$d×</string>
+    <string name="day_met">cíl splněn</string>
+    <string name="day_missed">cíl nesplněn</string>
+    <string name="day_in_progress">dnes, zatím nesplněno</string>
+
+    <string name="history_coming_soon">Historii teprve připravujeme.</string>
+    <string name="settings_coming_soon">Nastavení teprve připravujeme.</string>
 </resources>

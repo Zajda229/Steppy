@@ -1,11 +1,8 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Steppy" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <!-- Colors and fonts of the screens are defined in Compose, see SteppyTheme. -->
+    <style name="Theme.Steppy" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand_cream</item>
     </style>
-
-    <style name="Theme.Steppy" parent="Base.Theme.Steppy" />
 
     <!-- Shown while the app is starting, then replaced by Theme.Steppy. -->
     <style name="Theme.Steppy.Splash" parent="Theme.SplashScreen">
